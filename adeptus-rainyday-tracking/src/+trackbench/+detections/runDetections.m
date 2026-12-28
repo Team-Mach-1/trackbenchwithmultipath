@@ -459,7 +459,13 @@ while advance(scenario)
             [dets, ~] = trackbench.environment.applyDopplerFade( ...
                 dets, sPosDop, targets, si, dopplerCfg);
         end
-
+        % Multipath: surface reflections -> ghosts + lobing (Team Mach 1)
+        enableMultipath = getOrDefault(envConfig, 'multipath', false);
+        if enableMultipath && si.isRadar && ~si.isMSSR && ~isempty(dets) && ~isempty(targets)
+            sPosMP = ins.Position(:)';
+            try sPosMP = sPosMP + si.sensor.MountingLocation(:)'; catch; end
+            [dets, ~] = trackbench.environment.applyMultipath(dets, sPosMP, targets, si, struct());
+        end
         % Classify and buffer
         if si.isMSSR
             for ii = 1:numel(dets)

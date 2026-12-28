@@ -289,6 +289,7 @@ if isfield(runDef, 'degradation')
     if isfield(deg, 'horizon_masking');   config.environment.horizon_masking = logical(deg.horizon_masking); end
     if isfield(deg, 'ground_clutter');    config.environment.ground_clutter = logical(deg.ground_clutter); end
     if isfield(deg, 'doppler_fade');      config.environment.doppler_fade = logical(deg.doppler_fade); end
+    if isfield(deg, 'multipath');         config.environment.multipath = logical(deg.multipath); end %That one line reads the multipath on/off switch from your run file and passes it along to the simulation.
     % v3.4.2: rcs_range_filter restored as OPT-IN (default OFF). When ON,
     % runDetections applies a deterministic R_eff cutoff in addition to the
     % sensor-native Swerling model. Used by TC-05 RCS validation.
