@@ -1,4 +1,5 @@
 function [dets, diagInfo] = applyMultipath(dets, sensorPos, targets, sensorInfo, mpConfig)
+
 %applyMultipath  Add surface-reflection (multipath) effects to radar detections.
 %
 %   Team Mach 1 — UW Senior Capstone (Boeing-sponsored), built on Team
